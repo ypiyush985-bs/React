@@ -1,24 +1,22 @@
-import React, { useState, useEffect } from 'react';
+import React from "react";
+import { useState } from "react";
 
-function Counter() {
+const App = () => {
+
   const [count, setCount] = useState(0);
+  let value = 0;
 
-  useEffect(() => {
-    // This code runs AFTER the component has re-rendered with the new count
-    console.log("Count is now: ", count); 
-  }, [count]); // Add count as a dependency
-
-  const handleClick = () => {
+  function handleClick() {
+  
     setCount(count + 1);
-    // console.log("Still the old count: ", count); // This logs the old value
-  };
-
+    console.log(value);
+  }
   return (
     <div>
-      <p>You clicked {count} times</p>
-      <button onClick={handleClick}>
-        Click me
-      </button>
+      <h1>value of count is :{count}</h1>
+      <button onClick={handleClick}>increment</button>
     </div>
   );
-}
+};
+
+export default App;
